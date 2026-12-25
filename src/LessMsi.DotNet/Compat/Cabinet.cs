@@ -19,7 +19,13 @@ namespace LibMSPackN
 
     public sealed class MSCompressedFile
     {
-        private readonly MSCabinet _cabinet;
+        private MSCabinet _cabinet;
+
+        /// <summary>The cabinet whose Close releases this file's handles.</summary>
+        internal MSCabinet Owner
+        {
+            set => _cabinet = value;
+        }
 
         internal MSCompressedFile(MSCabinet cabinet)
         {
@@ -169,6 +175,8 @@ namespace LibMSPackN
                     continue;
                 if (continues && file.Folder == first)
                     file.Folder = last;
+                // Otherwise extracting it opens files that closing this cabinet never releases.
+                file.Owner = this;
                 _entries.Add((index, file));
                 _files.Add(file);
             }
