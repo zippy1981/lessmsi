@@ -13,6 +13,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>lessmsi</AssemblyName>
     <RootNamespace>LessMsi</RootNamespace>
+    <StartupObject>LessMsi.Cli.EntryPoint</StartupObject>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <!-- Nano Server has no ICU. -->
