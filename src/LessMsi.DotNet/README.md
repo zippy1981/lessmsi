@@ -7,6 +7,19 @@ which it doesn't change. It compiles the same `LessMsi.Core` and `LessMsi.Cli` s
 dotnet build -c Release src/LessMsi.DotNet
 ```
 
+To run it on Nano Server, publish it with its runtime:
+
+```sh
+dotnet publish -c Release -r win-x64 --self-contained src/LessMsi.DotNet
+```
+
+`src/LessMsi.DotNet.Tests` extracts the .NET Framework tests' packages and compares the result with
+their expected listings:
+
+```sh
+dotnet test -c Release src/LessMsi.DotNet.Tests
+```
+
 The code in `Compat` replaces what only works on .NET Framework or needs Windows:
 
 | Needed | Replaced by |
