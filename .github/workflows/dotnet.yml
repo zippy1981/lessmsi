@@ -40,9 +40,16 @@ jobs:
           New-Item -ItemType Directory smoke | Out-Null
           Copy-Item publish smoke/lessmsi -Recurse
           Copy-Item src/Lessmsi.Tests/TestFiles/MsiInput/NUnit-2.5.2.9222.msi smoke/test.msi
-          $command = 'C:\smoke\lessmsi\lessmsi.exe v C:\smoke\test.msi && ' +
-            'C:\smoke\lessmsi\lessmsi.exe x C:\smoke\test.msi C:\smoke\out\ && ' +
-            'if not exist "C:\smoke\out\SourceDir\PFiles\NUnit 2.5.2\license.txt" exit 1'
-          docker create --name lessmsi mcr.microsoft.com/windows/nanoserver:ltsc2025 cmd /S /C $command
+          # A script file, because quotes don't survive the trip through docker to cmd.
+          Set-Content smoke/check.cmd @'
+          C:\smoke\lessmsi\lessmsi.exe v C:\smoke\test.msi || exit /b 1
+          C:\smoke\lessmsi\lessmsi.exe x C:\smoke\test.msi C:\smoke\out\ || exit /b 1
+          if not exist "C:\smoke\out\SourceDir\PFiles\NUnit 2.5.2\license.txt" (
+            echo license.txt was not extracted
+            exit /b 1
+          )
+          echo Extracted on Nano Server.
+          '@
+          docker create --name lessmsi mcr.microsoft.com/windows/nanoserver:ltsc2025 cmd /C C:\smoke\check.cmd
           docker cp smoke lessmsi:C:\smoke
           docker start --attach lessmsi
