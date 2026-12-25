@@ -13,7 +13,7 @@ The code in `Compat` replaces what only works on .NET Framework or needs Windows
 | --- | --- |
 | `wix.dll` and `msi.dll` | A managed MSI database reader |
 | `System.IO.Packaging.StorageRoot` | [OpenMcdf](https://github.com/ironfede/openmcdf) |
-| `libmspackn.dll` and `mspack.dll` (32-bit) | Not replaced yet, so extraction fails |
+| `libmspackn.dll` and `mspack.dll` (32-bit) | Managed cabinet, MSZIP and LZX code. Quantum isn't supported |
 | `LessIO` | `System.IO`, which handles long paths |
 
 The GUI isn't built.
