@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Builds the lessmsi command line on modern .NET.
+
+    It compiles the same Core and Cli sources as the .NET Framework projects. What only works on
+    .NET Framework or needs msi.dll is replaced by the managed code under Compat, in the same
+    namespaces, so the shared sources don't change.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>lessmsi</AssemblyName>
+    <RootNamespace>LessMsi</RootNamespace>
+    <StartupObject>LessMsi.Cli.EntryPoint</StartupObject>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- Nano Server has no ICU. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\LessMsi.Core\Msi\*.cs" LinkBase="Core\Msi" />
+    <Compile Include="..\LessMsi.Cli\*.cs" Exclude="..\LessMsi.Cli\OpenGuiCommand.cs" LinkBase="Cli" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenMcdf" Version="3.1.4" />
+  </ItemGroup>
+
+</Project>
